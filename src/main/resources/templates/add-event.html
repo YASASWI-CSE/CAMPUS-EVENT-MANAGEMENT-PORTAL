@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event | CampusConnect</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <nav>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#events" class="nav-link">Explore Events</a>
+        <a href="/admin/events/new" class="nav-button">Add Event +</a>
+    </nav>
+</header>
+
+<main class="registration-page">
+
+    <section class="registration-intro">
+        <span class="section-eyebrow">CAMPUS EVENT MANAGEMENT</span>
+
+        <h1>Bring your next<br>
+            <span class="gradient-text">big idea to life.</span>
+        </h1>
+
+        <p>
+            Create an event for your campus community.
+            Add the details below, and your event will appear
+            on the CampusConnect home page.
+        </p>
+
+        <div class="registration-benefits">
+            <div><span>✓</span> Create campus events</div>
+            <div><span>✓</span> Save event details to MySQL</div>
+            <div><span>✓</span> Display events on the home page</div>
+        </div>
+    </section>
+
+    <section class="form-panel">
+
+        <div class="form-heading">
+            <span class="form-icon">✦</span>
+            <h2>Create a new event</h2>
+            <p>Enter the event information below.</p>
+        </div>
+
+        <div class="success-banner"
+             th:if="${successMessage != null}"
+             th:text="${successMessage}">
+        </div>
+
+        <form th:action="@{/admin/events/new}" method="post">
+
+            <div class="form-group">
+                <label for="name">Event name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="e.g. Annual Tech Fest"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"
+                          name="description"
+                          placeholder="Tell students what the event is about"
+                          maxlength="1000"
+                          rows="4"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Event date</label>
+                <input type="date"
+                       id="date"
+                       name="date"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="venue">Venue</label>
+                <input type="text"
+                       id="venue"
+                       name="venue"
+                       placeholder="e.g. Main Auditorium"
+                       maxlength="200"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="primary-button submit-button">
+                Create Event <span>→</span>
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="brand footer-brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+    <p>Built for campus communities. Made for memorable experiences.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Complete | CampusConnect</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <nav>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#events" class="nav-link">Explore Events</a>
+    </nav>
+</header>
+
+<main class="success-page">
+
+    <section class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <span class="section-eyebrow">REGISTRATION CONFIRMED</span>
+
+        <h1>You're on the list<span class="heading-dot">!</span></h1>
+
+        <p class="success-message">
+            Congratulations,
+            <strong th:text="${studentName}">Student</strong>!
+            Your registration has been saved successfully.
+        </p>
+
+        <div class="confirmation-details">
+
+            <div class="confirmation-row">
+                <span>Student name</span>
+                <strong th:text="${studentName}">Student name</strong>
+            </div>
+
+            <div class="confirmation-row">
+                <span>Event</span>
+                <strong th:text="${eventName}">Event name</strong>
+            </div>
+
+            <div class="confirmation-row">
+                <span>Date</span>
+                <strong th:text="${eventDate}">Event date</strong>
+            </div>
+
+            <div class="confirmation-row">
+                <span>Venue</span>
+                <strong th:text="${eventVenue}">Event venue</strong>
+            </div>
+
+        </div>
+
+        <div class="success-note">
+            ✦ Keep these event details handy for your upcoming experience.
+        </div>
+
+        <a href="/" class="primary-button success-button">
+            Back to Home <span>→</span>
+        </a>
+
+        <a href="/register" class="secondary-button">
+            Register for another event
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="brand footer-brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <p>Built for campus communities. Made for memorable experiences.</p>
+
+    <span class="footer-copy">© 2026 CampusConnect</span>
+</footer>
+
+</body>
+</html>

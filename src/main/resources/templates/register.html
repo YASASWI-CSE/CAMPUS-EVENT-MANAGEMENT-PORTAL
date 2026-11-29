@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register for an Event | CampusConnect</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <nav>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#events" class="nav-link">Explore Events</a>
+        <a href="/register" class="nav-button">Register Now ↗</a>
+    </nav>
+</header>
+
+<main class="registration-page">
+
+    <section class="registration-intro">
+        <span class="section-eyebrow">YOUR NEXT EXPERIENCE</span>
+
+        <h1>Save your spot.<br>
+            <span class="gradient-text">Make it memorable.</span>
+        </h1>
+
+        <p>
+            Fill in your details, choose your favourite campus event,
+            and get ready to be part of something special.
+        </p>
+
+        <div class="registration-benefits">
+            <div><span>✓</span> Simple registration</div>
+            <div><span>✓</span> Events stored securely in the database</div>
+            <div><span>✓</span> Easy access to campus activities</div>
+        </div>
+
+        <div class="registration-decoration">
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+        </div>
+    </section>
+
+    <section class="form-panel">
+
+        <div class="form-heading">
+            <span class="form-icon">✎</span>
+            <h2>Student registration</h2>
+            <p>Enter your details to join an event.</p>
+        </div>
+
+        <form th:action="@{/register}" method="post">
+
+            <div class="form-group">
+                <label for="studentName">Full name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentEmail">Email address</label>
+                <input
+                    type="email"
+                    id="studentEmail"
+                    name="studentEmail"
+                    placeholder="you@example.com"
+                    maxlength="150"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventId">Choose your event</label>
+
+                <select id="eventId" name="eventId" required>
+                    <option value="">Select an event</option>
+
+                    <option th:each="event : ${events}"
+                            th:if="${event.name != null}"
+                            th:value="${event.id}"
+                            th:text="${event.name + ' — ' + event.date}">
+                    </option>
+                </select>
+
+                <small>Select the event you want to attend.</small>
+            </div>
+
+            <button type="submit" class="primary-button submit-button">
+                Complete Registration <span>→</span>
+            </button>
+
+            <p class="form-footnote">
+                By registering, you confirm that the details provided are correct.
+            </p>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to all events</a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="brand footer-brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <p>Built for campus communities. Made for memorable experiences.</p>
+
+    <span class="footer-copy">© 2026 CampusConnect</span>
+</footer>
+
+</body>
+</html>

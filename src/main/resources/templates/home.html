@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect | Campus Events</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <nav>
+        <a href="/" class="nav-link active">Home</a>
+        <a href="#events" class="nav-link">Explore Events</a>
+		<a href="/admin/events/new" class="nav-link">Admin · Add Event</a>
+        <a href="/register" class="nav-button">Register Now ↗</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                YOUR CAMPUS, YOUR EXPERIENCE
+            </div>
+
+            <h1>
+                Make your campus life
+                <span class="gradient-text">extraordinary.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover exciting events, connect with fellow students,
+                and turn your college moments into unforgettable memories.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#events" class="primary-button">
+                    Explore Events <span>→</span>
+                </a>
+
+                <a href="/register" class="secondary-button">
+                    Join an Event
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="note-icon">✦</span>
+                Discover. Participate. Create memories.
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-orb orb-one"></div>
+            <div class="visual-orb orb-two"></div>
+
+            <div class="visual-card main-visual-card">
+                <div class="visual-card-top">
+                    <span class="visual-icon">✦</span>
+                    <span class="live-label">CAMPUS HIGHLIGHTS</span>
+                </div>
+
+                <div class="visual-illustration">🎓</div>
+
+                <h3>Your next great experience starts here.</h3>
+
+                <p>
+                    Technology, creativity, culture and community
+                    — all in one place.
+                </p>
+
+                <div class="visual-bottom">
+                    <span>MADE FOR STUDENTS</span>
+                    <span>✧ ✧ ✧</span>
+                </div>
+            </div>
+
+            <div class="floating-chip chip-top">
+                <span>⚡</span> Innovation
+            </div>
+
+            <div class="floating-chip chip-bottom">
+                <span>🎨</span> Creativity
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-item">
+            <span class="stat-number"
+                  th:text="${#lists.size(events)}">0</span>
+            <span class="stat-label">Events available</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number">01</span>
+            <span class="stat-label">Campus community</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Memories to create</span>
+        </div>
+    </section>
+
+    <section class="events-section" id="events">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">WHAT'S HAPPENING</span>
+                <h2>Explore campus events<span class="heading-dot">.</span></h2>
+                <p>Find something you love and be part of the action.</p>
+            </div>
+
+            <a href="/register" class="text-link">
+                Join an event <span>→</span>
+            </a>
+        </div>
+
+        <div class="event-grid">
+
+            <article class="event-card"
+                     th:each="event : ${events}"
+                     th:if="${event.name != null}">
+
+                <div class="event-card-banner">
+                    <span class="event-symbol">✦</span>
+                    <span class="event-tag">CAMPUS EVENT</span>
+                </div>
+
+                <div class="event-card-body">
+
+                    <div class="event-meta">
+                        <span>◷</span>
+                        <span th:text="${event.date}">Event date</span>
+                    </div>
+
+                    <h3 th:text="${event.name}">Event name</h3>
+
+                    <p class="event-description"
+                       th:text="${event.description}">
+                        Event description
+                    </p>
+
+                    <div class="event-venue">
+                        <span>⌖</span>
+                        <span th:text="${event.venue}">Event venue</span>
+                    </div>
+
+                    <a href="/register" class="event-register-link">
+                        Register for this event <span>→</span>
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(events)}">
+            <div class="empty-icon">✦</div>
+            <h3>Something exciting is coming!</h3>
+            <p>New campus events will appear here when they are available.</p>
+        </div>
+
+    </section>
+
+    <section class="cta-section">
+        <div>
+            <span class="section-eyebrow">YOUR NEXT CHAPTER</span>
+            <h2>Don't just attend college.<br>Experience it.</h2>
+            <p>Find your next opportunity to learn, connect and grow.</p>
+        </div>
+
+        <a href="/register" class="light-button">
+            Get Started <span>→</span>
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="brand footer-brand">
+        <span class="brand-icon">C</span>
+        <span>CampusConnect</span>
+    </a>
+
+    <p>Built for campus communities. Made for memorable experiences.</p>
+
+    <span class="footer-copy">© 2026 CampusConnect</span>
+</footer>
+
+</body>
+</html>
